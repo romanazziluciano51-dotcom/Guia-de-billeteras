@@ -1,0 +1,310 @@
+:root {
+    --bg-color: #080a12;
+    --text-main: #ffffff;
+    --text-muted: #a0aabf;
+    --glass-bg: rgba(20, 25, 40, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --neon-primary: #00ffcc;
+    --neon-primary-glow: rgba(0, 255, 204, 0.4);
+    --neon-secondary: #ff00ff;
+    --neon-secondary-glow: rgba(255, 0, 255, 0.4);
+    --nav-height: 70px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    /* Evitar scroll horizontal en mobile */
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 255, 0.05), transparent 25%);
+}
+
+/* App Container (Mobile First constraint) */
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: calc(var(--nav-height) + 20px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glassmorphism Panel Base */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+}
+
+/* Header */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--glass-border);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.text-neon {
+    color: var(--neon-primary);
+    text-shadow: 0 0 8px var(--neon-primary-glow);
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Content Area */
+.app-content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Views (Tabs) */
+.view {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.neon-border-primary {
+    border: 1px solid var(--neon-primary-glow);
+    box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.05), 0 0 15px rgba(0, 255, 204, 0.1);
+}
+
+.neon-border-secondary {
+    border: 1px solid var(--neon-secondary-glow);
+    box-shadow: inset 0 0 10px rgba(255, 0, 255, 0.05), 0 0 15px rgba(255, 0, 255, 0.1);
+}
+
+.glass-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.glass-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--neon-primary);
+}
+
+.glass-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.small-text {
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+}
+
+.mt-3 {
+    margin-top: 20px;
+}
+
+/* Matriz Beneficios */
+.benefit-item {
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 0;
+}
+
+.benefit-item:last-child {
+    border-bottom: none;
+}
+
+.b-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.b-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.b-rate {
+    background: var(--neon-primary-glow);
+    color: var(--neon-primary);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Calculator Inputs */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--neon-primary);
+}
+
+.action-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #00ffcc 0%, #00b38f 100%);
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px var(--neon-primary-glow);
+}
+
+/* Results */
+.results {
+    margin-top: 20px;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 15px;
+}
+
+.results.hidden {
+    display: none;
+}
+
+.result-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.result-box.highlighted {
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-top: 1px dashed var(--glass-border);
+    margin-top: 10px;
+    padding-top: 15px;
+}
+
+.neon-text {
+    color: var(--neon-primary);
+    text-shadow: 0 0 5px var(--neon-primary-glow);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--glass-border);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    z-index: 100;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    cursor: pointer;
+    width: 25%;
+    height: 100%;
+    transition: color 0.2s;
+}
+
+.nav-item.active {
+    color: var(--neon-primary);
+}
+
+.nav-item .icon {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+    /* Optional: filter for non-emoji svg */
+}
+
+.nav-item .label {
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+/* Micro-interactions */
+.scale-effect {
+    transition: transform 0.15s ease;
+}
+
+.scale-effect:active {
+    transform: scale(0.92);
+}

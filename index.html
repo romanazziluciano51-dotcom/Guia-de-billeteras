@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>App Rendimientos AR</title>
+    <!-- Google Fonts: Inter para un look más nativo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js para el gráfico de tasas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <header class="app-header glass-panel">
+            <h1>Rendimientos <span class="text-neon">AR</span></h1>
+            <p class="subtitle">Abril 2026</p>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="app-content">
+            
+            <!-- VISTA: INICIO -->
+            <section id="view-inicio" class="view active">
+                <div class="glass-card neon-border-primary welcome-card">
+                    <h2>¡Che, no duermas la plata! 💸</h2>
+                    <p>Dejar los pesos en el banco tradicional es un crimen con la inflación que hay. Acá te mostramos la posta de dónde poner tus mangos para que rinda el laburo de todos los días.</p>
+                </div>
+
+                <div class="glass-card tip-card">
+                    <h3>🔥 TNA vs TEA: El truco</h3>
+                    <p>La <strong>TNA</strong> (Tasa Nominal Anual) es lo que te muestran, pero la papa está en la <strong>TEA</strong>. Como las billeteras pagan interés diario, si no sacás la ganancia, empezás a ganar interés sobre el interés. ¡Pura magia del interés compuesto!</p>
+                </div>
+            </section>
+
+            <!-- VISTA: TASAS (GRÁFICO) -->
+            <section id="view-tasas" class="view">
+                <div class="glass-card chart-container">
+                    <h2>📊 Ranking TNA Actual</h2>
+                    <p class="small-text">¿Quién paga más hoy?</p>
+                    <div style="position: relative; height: 300px; width: 100%;">
+                        <canvas id="tnaChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-3">
+                    <h3>💡 Info Clave: Uilo</h3>
+                    <p>Ualá ahora opera a través de su banco digital <strong>Uilo</strong>. Por eso logran darte una tasa del 29%, pero ojo: para sacarle jugo tenés que mover plata y subir de nivel. Nada es gratis, che.</p>
+                </div>
+            </section>
+
+            <!-- VISTA: BENEFICIOS (MATRIZ COSTO-BENEFICIO) -->
+            <section id="view-beneficios" class="view">
+                <div class="glass-card">
+                    <h2>⚔️ Matriz Costo-Beneficio</h2>
+                    <p class="small-text">No todo es tasa. Mirá la letra chica.</p>
+                    
+                    <div class="benefit-item">
+                        <div class="b-header">
+                            <span class="b-name">Ualá (Uilo)</span>
+                            <span class="b-rate">29%</span>
+                        </div>
+                        <p><strong>Tope/Niveles:</strong> Pide usar mucho la tarjeta (Niveles) para llegar a la tasa top.</p>
+                        <p><strong>Pro:</strong> Tasa más alta del mercado.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="b-header">
+                            <span class="b-name">Naranja X</span>
+                            <span class="b-rate">27%</span>
+                        </div>
+                        <p><strong>Tope/Niveles:</strong> Tope de $1.000.000 (lo que pase de ahí no rinde nada).</p>
+                        <p><strong>Pro:</strong> Tasa fija sin vueltas y promos en gastronomía/combustible.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="b-header">
+                            <span class="b-name">Belo / Fiwind</span>
+                            <span class="b-rate">25%</span>
+                        </div>
+                        <p><strong>Tope/Niveles:</strong> Sin topes molestos. Híbrido con cripto.</p>
+                        <p><strong>Pro:</strong> Ideal para freelancers o si manejás saldos grandes.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="b-header">
+                            <span class="b-name">Personal Pay</span>
+                            <span class="b-rate">24%</span>
+                        </div>
+                        <p><strong>Tope/Niveles:</strong> Necesitas ser Nivel 3 (consumir bastante) para el 24%.</p>
+                        <p><strong>Pro:</strong> Reintegros brutales en supermercados y nafta.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="b-header">
+                            <span class="b-name">Mercado Pago</span>
+                            <span class="b-rate">21.5%</span>
+                        </div>
+                        <p><strong>Tope/Niveles:</strong> Sin topes ni condiciones.</p>
+                        <p><strong>Pro:</strong> Literalmente interoperabilidad total, transferencias instantáneas, cuotas y su QR está hasta en el kiosco de barrio.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- VISTA: CALCULADORA -->
+            <section id="view-calculadora" class="view">
+                <div class="glass-card calculator-card neon-border-secondary">
+                    <h2>🧮 Calculadora del Rulo</h2>
+                    <p class="small-text">¿Cuánta guita hacés por mes?</p>
+                    
+                    <div class="input-group">
+                        <label for="calc-capital">Capital inicial ($)</label>
+                        <input type="number" id="calc-capital" placeholder="Ej: 200000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="calc-billetera">Elegí la billetera</label>
+                        <select id="calc-billetera">
+                            <option value="29">Ualá (Uilo) - 29%</option>
+                            <option value="27">Naranja X - 27%</option>
+                            <option value="25">Belo/Fiwind - 25%</option>
+                            <option value="24">Personal Pay - 24%</option>
+                            <option value="21.5">Mercado Pago - 21.5%</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-calc" class="action-btn scale-effect">Calcular Rendimiento</button>
+
+                    <div id="calc-results" class="results hidden">
+                        <div class="result-box">
+                            <span class="r-label">Ganas por día:</span>
+                            <span class="r-value" id="res-diario">$0</span>
+                        </div>
+                        <div class="result-box highlighted">
+                            <span class="r-label">Ganas en 30 días:</span>
+                            <span class="r-value neon-text" id="res-mensual">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav glass-panel">
+            <button class="nav-item active scale-effect" data-target="view-inicio">
+                <span class="icon">🏠</span>
+                <span class="label">Inicio</span>
+            </button>
+            <button class="nav-item scale-effect" data-target="view-tasas">
+                <span class="icon">📈</span>
+                <span class="label">Tasas</span>
+            </button>
+            <button class="nav-item scale-effect" data-target="view-beneficios">
+                <span class="icon">⭐</span>
+                <span class="label">Beneficios</span>
+            </button>
+            <button class="nav-item scale-effect" data-target="view-calculadora">
+                <span class="icon">🧮</span>
+                <span class="label">Calculadora</span>
+            </button>
+        </nav>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
